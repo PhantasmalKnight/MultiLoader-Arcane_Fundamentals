@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:quartz",
+    "minecraft:amethyst_shard",
+    "minecraft:breeze_rod"
+  ]
+}

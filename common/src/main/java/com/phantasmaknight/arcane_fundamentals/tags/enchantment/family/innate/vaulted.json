@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:density",
+    "minecraft:breach",
+    "minecraft:wind_burst",
+    "minecraft:feather_falling",
+    "minecraft:sweeping_edge",
+    "minecraft:swift_sneak"
+  ]
+}

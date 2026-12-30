@@ -1,20 +1,28 @@
 package com.phantasmaknight.arcane_fundamentals;
 
+import com.phantasmaknight.arcane_fundamentals.registry.ModItems;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.world.item.CreativeModeTabs;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
+import net.neoforged.neoforge.registries.RegisterEvent;
 
 @Mod(Constants.MOD_ID)
 public class ArcaneFundamentals {
 
     public ArcaneFundamentals(IEventBus eventBus) {
-
-        // This method is invoked by the NeoForge mod loader when it is ready
-        // to load your mod. You can access NeoForge and Common code in this
-        // project.
-
-        // Use NeoForge to bootstrap the Common mod.
-        Constants.LOG.info("Hello NeoForge world!");
+        Constants.LOG.info("Initializing Arcane Fundamentals (NeoForge)");
         CommonClass.init();
 
+        eventBus.addListener((RegisterEvent event) -> {
+            event.register(Registries.ITEM, helper -> ModItems.registerAll(helper::register));
+        });
+
+        eventBus.addListener((BuildCreativeModeTabContentsEvent event) -> {
+            if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
+                ModItems.addToCreativeTab(event::accept);
+            }
+        });
     }
 }

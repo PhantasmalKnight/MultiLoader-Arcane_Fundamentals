@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": "minecraft:book",
+    "C": "arcane_fundamentals:nether_core",
+    "R": "minecraft:blaze_rod",
+    "M": "minecraft:magma_cream"
+  },
+  "pattern": [
+    "RCR",
+    "RBR",
+    "MMM"
+  ],
+  "result": {
+    "id": "arcane_fundamentals:nether_grimoire",
+    "count": 1
+  }
+}

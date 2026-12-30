@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": "minecraft:book",
+    "C": "arcane_fundamentals:corruption_core",
+    "O": "minecraft:ominous_bottle",
+    "E": "minecraft:emerald"
+  },
+  "pattern": [
+    "ECE",
+    "EBE",
+    "EOE"
+  ],
+  "result": {
+    "id": "arcane_fundamentals:malevolent_grimoire",
+    "count": 1
+  }
+}

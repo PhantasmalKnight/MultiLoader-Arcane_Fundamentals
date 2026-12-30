@@ -1,0 +1,13 @@
+{
+        "replace": false,
+        "values": [
+        "minecraft:unbreaking",
+        "minecraft:sharpness",
+        "minecraft:protection",
+        "minecraft:efficiency",
+        "minecraft:punch",
+        "minecraft:knockback",
+        "minecraft:bane_of_arthropods",
+        "minecraft:smite"
+        ]
+}

@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "arcane_fundamentals:merchant_grimoire",
+    "arcane_fundamentals:aqua_grimoire",
+    "arcane_fundamentals:nether_grimoire",
+    "arcane_fundamentals:malevolent_grimoire",
+    "arcane_fundamentals:vaulted_grimoire",
+    "arcane_fundamentals:primordial_grimoire"
+  ]
+}

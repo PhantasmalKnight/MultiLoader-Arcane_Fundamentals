@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": "minecraft:book",
+    "C": "arcane_fundamentals:aqua_core",
+    "H": "minecraft:heart_of_the_sea",
+    "P": "minecraft:prismarine_crystals"
+  },
+  "pattern": [
+    "PCP",
+    "PBP",
+    "PHP"
+  ],
+  "result": {
+    "id": "arcane_fundamentals:aqua_grimoire",
+    "count": 1
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": "minecraft:book",
+    "E": "arcane_fundamentals:end_core",
+    "S": "arcane_fundamentals:sculk_core",
+    "H": "minecraft:echo_shard",
+    "F": "minecraft:chorus_fruit",
+    "C": "minecraft:sculk_catalyst"
+  },
+  "pattern": [
+    "EFS",
+    "HBH",
+    "CFC"
+  ],
+  "result": {
+    "id": "arcane_fundamentals:primordial_grimoire",
+    "count": 1
+  }
+}

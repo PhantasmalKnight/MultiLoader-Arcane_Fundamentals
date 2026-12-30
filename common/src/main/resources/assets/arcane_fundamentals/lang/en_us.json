@@ -1,0 +1,15 @@
+{
+  "container.arcane_fundamentals.anvil.xp_cost": "XP Cost: %s",
+  "item.arcane_fundamentals.merchant_grimoire": "Merchant Grimoire",
+  "item.arcane_fundamentals.aqua_grimoire": "Aqua Grimoire",
+  "item.arcane_fundamentals.nether_grimoire": "Nether Grimoire",
+  "item.arcane_fundamentals.malevolent_grimoire": "Malevolent Grimoire",
+  "item.arcane_fundamentals.vaulted_grimoire": "Vaulted Grimoire",
+  "item.arcane_fundamentals.primordial_grimoire": "Primordial Grimoire",
+  "item.arcane_fundamentals.aqua_core": "Aqua Core",
+  "item.arcane_fundamentals.nether_core": "Nether Core",
+  "item.arcane_fundamentals.corruption_core": "Corruption Core",
+  "item.arcane_fundamentals.trial_core": "Trial Core",
+  "item.arcane_fundamentals.end_core": "End Core",
+  "item.arcane_fundamentals.sculk_core": "Sculk Core"
+}

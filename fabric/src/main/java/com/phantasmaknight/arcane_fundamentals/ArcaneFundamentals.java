@@ -1,18 +1,26 @@
 package com.phantasmaknight.arcane_fundamentals;
 
+import com.phantasmaknight.arcane_fundamentals.registry.ModItems;
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.item.CreativeModeTabs;
 
 public class ArcaneFundamentals implements ModInitializer {
 
     @Override
     public void onInitialize() {
-
-        // This method is invoked by the Fabric mod loader when it is ready
-        // to load your mod. You can access Fabric and Common code in this
-        // project.
-
-        // Use Fabric to bootstrap the Common mod.
-        Constants.LOG.info("Hello Fabric world!");
+        Constants.LOG.info("Initializing Arcane Fundamentals (Fabric)");
         CommonClass.init();
+        ModItems.registerAll((id, item) -> Registry.register(BuiltInRegistries.ITEM, id, item));
+
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.INGREDIENTS)
+                .register(entries -> ModItems.addToCreativeTab(entries::accept));
+
+
+
     }
+
+
 }

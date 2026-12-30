@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:power",
+    "minecraft:infinity",
+    "minecraft:frost_walker",
+    { "id": "minecraft:lunge", "required": false },
+    "minecraft:multishot",
+    "minecraft:piercing",
+    "minecraft:quick_charge",
+    "minecraft:projectile_protection",
+    "minecraft:thorns"
+  ]
+}

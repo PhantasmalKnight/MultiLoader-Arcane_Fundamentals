@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:fire_aspect",
+    "minecraft:flame",
+    "minecraft:blast_protection",
+    "minecraft:fire_protection",
+    "minecraft:soul_speed"
+  ]
+}

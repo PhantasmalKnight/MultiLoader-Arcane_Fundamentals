@@ -1,0 +1,9 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "arcane_fundamentals:item/tinted_core",
+    "tints": [
+      { "type": "minecraft:constant", "value": -1671646 }
+    ]
+  }
+}

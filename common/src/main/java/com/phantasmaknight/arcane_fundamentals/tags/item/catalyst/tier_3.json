@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:prismarine_shard",
+    "minecraft:echo_shard",
+    "minecraft:crying_obsidian",
+    "minecraft:popped_chorus_fruit"
+  ]
+}

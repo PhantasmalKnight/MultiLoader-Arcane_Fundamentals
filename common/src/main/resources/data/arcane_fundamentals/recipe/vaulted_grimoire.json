@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": "minecraft:book",
+    "C": "arcane_fundamentals:trial_core",
+    "K": "minecraft:copper_block",
+    "R": "minecraft:breeze_rod"
+  },
+  "pattern": [
+    "RCR",
+    "RBR",
+    "KKK"
+  ],
+  "result": {
+    "id": "arcane_fundamentals:vaulted_grimoire",
+    "count": 1
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": "minecraft:book",
+    "E": "minecraft:emerald",
+    "G": "minecraft:emerald_block"
+  },
+  "pattern": [
+    "EEE",
+    "GBG",
+    "EEE"
+  ],
+  "result": {
+    "id": "arcane_fundamentals:merchant_grimoire",
+    "count": 1
+  }
+}
