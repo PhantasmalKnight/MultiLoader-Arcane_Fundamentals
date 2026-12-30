@@ -1,6 +1,6 @@
-package com.example.examplemod;
+package com.phantasmaknight.arcane_fundamentals;
 
-import com.example.examplemod.platform.Services;
+import com.phantasmaknight.arcane_fundamentals.platform.Services;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.Items;
 

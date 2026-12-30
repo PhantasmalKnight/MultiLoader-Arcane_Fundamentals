@@ -1,4 +1,4 @@
-package com.example.examplemod.platform.services;
+package com.phantasmaknight.arcane_fundamentals.platform.services;
 
 public interface IPlatformHelper {
 
