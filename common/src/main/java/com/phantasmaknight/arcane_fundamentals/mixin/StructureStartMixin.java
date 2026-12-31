@@ -100,7 +100,8 @@ public abstract class StructureStartMixin {
         int x = Math.clamp(pieceBB.getCenter().getX(), chunkBB.minX(), chunkBB.maxX());
         int z = Math.clamp(pieceBB.getCenter().getZ(), chunkBB.minZ(), chunkBB.maxZ());
         int minY = Math.max(pieceBB.minY() + 1, level.getMinY() + 1);
-        int maxY = Math.min(pieceBB.maxY() - 1, level.getMaxY() - 2);
+        int maxY = Math.max(minY, Math.min(pieceBB.maxY() - 1, level.getMaxY() - 2));
+
 
         BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos(x, maxY, z);
         for (int y = maxY; y >= minY; y--) {

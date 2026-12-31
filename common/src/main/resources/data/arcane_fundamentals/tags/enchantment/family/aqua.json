@@ -2,13 +2,12 @@
   "replace": false,
   "values": [
     "minecraft:aqua_affinity",
-    "minecraft:depth_strider",
     "minecraft:respiration",
+    "minecraft:depth_strider",
+    "minecraft:channeling",
     "minecraft:impaling",
     "minecraft:loyalty",
     "minecraft:riptide",
-    "minecraft:channeling",
-    "minecraft:luck_of_the_sea",
     "minecraft:lure"
   ]
 }

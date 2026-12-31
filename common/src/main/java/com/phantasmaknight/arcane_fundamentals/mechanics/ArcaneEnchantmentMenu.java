@@ -9,4 +9,7 @@ import java.util.List;
 public interface ArcaneEnchantmentMenu {
     Container arcaneFundamentals$getGrimoireRack();
     List<Holder<Enchantment>> arcaneFundamentals$getEligibleEnchantments();
+
+    int arcaneFundamentals$getBookshelfCount();
+
 }

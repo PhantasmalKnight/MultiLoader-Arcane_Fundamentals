@@ -1,8 +1,9 @@
 {
   "replace": false,
   "values": [
-    "minecraft:looting",
     "minecraft:fortune",
+    "minecraft:looting",
+    "minecraft:luck_of_the_sea",
     "minecraft:silk_touch"
   ]
 }

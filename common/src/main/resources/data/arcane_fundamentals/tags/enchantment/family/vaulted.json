@@ -6,6 +6,7 @@
     "minecraft:wind_burst",
     "minecraft:feather_falling",
     "minecraft:sweeping_edge",
-    "minecraft:swift_sneak"
+    "minecraft:swift_sneak",
+    { "id": "minecraft:lunge", "required": false }
   ]
 }

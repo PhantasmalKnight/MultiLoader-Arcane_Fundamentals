@@ -2,7 +2,9 @@ package com.phantasmaknight.arcane_fundamentals.mixin;
 
 import com.phantasmaknight.arcane_fundamentals.mechanics.ArcaneEnchantmentMenu;
 import com.phantasmaknight.arcane_fundamentals.mechanics.EnchantmentTreeHelper;
+import com.phantasmaknight.arcane_fundamentals.mechanics.GrimoireStorage;
 import com.phantasmaknight.arcane_fundamentals.mechanics.XpCostHelper;
+import com.phantasmaknight.arcane_fundamentals.registry.ModItems;
 import com.phantasmaknight.arcane_fundamentals.registry.ModTags;
 import net.minecraft.advancements.triggers.CriteriaTriggers;
 import net.minecraft.core.Holder;
@@ -22,6 +24,7 @@ import net.minecraft.world.inventory.DataSlot;
 import net.minecraft.world.inventory.EnchantmentMenu;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
 import org.spongepowered.asm.mixin.Final;
@@ -46,13 +49,43 @@ public abstract class EnchantmentMenuMixin extends AbstractContainerMenu impleme
     @Shadow @Final public int[] costs;
 
     @Unique
+    private boolean arcaneFundamentals$loadingGrimoires = false;
+
+    @Unique
     private final SimpleContainer arcaneFundamentals$grimoireRack = new SimpleContainer(6) {
         @Override
         public void setChanged() {
             super.setChanged();
+            if (!EnchantmentMenuMixin.this.arcaneFundamentals$loadingGrimoires) {
+                EnchantmentMenuMixin.this.access.execute((level, pos) -> {
+                    if (level.getBlockEntity(pos) instanceof GrimoireStorage storage) {
+                        for (int i = 0; i < 6; i++) {
+                            storage.arcaneFundamentals$getGrimoires().set(i, this.getItem(i));
+                        }
+                        storage.arcaneFundamentals$markDirty();
+                    }
+                });
+            }
             EnchantmentMenuMixin.this.slotsChanged(this);
         }
     };
+
+    @Unique
+    private final DataSlot arcaneFundamentals$bookshelfCount = DataSlot.standalone();
+
+    @Unique
+    private void arcaneFundamentals$updateBookshelves() {
+        this.access.execute((level, pos) -> {
+            int count = 0;
+            for (net.minecraft.core.BlockPos offset : net.minecraft.world.level.block.EnchantingTableBlock.BOOKSHELF_OFFSETS) {
+                if (net.minecraft.world.level.block.EnchantingTableBlock.isValidBookShelf(level, pos, offset)) {
+                    count++;
+                }
+            }
+            this.arcaneFundamentals$bookshelfCount.set(Math.min(15, count));
+        });
+    }
+
 
     @Unique
     private final List<Holder<Enchantment>> arcaneFundamentals$eligibleEnchantments = new ArrayList<>();
@@ -76,11 +109,22 @@ public abstract class EnchantmentMenuMixin extends AbstractContainerMenu impleme
         catalystSlot.index = 1;
         this.slots.set(1, catalystSlot);
 
-        for (int i = 0; i < 6; i++) {
+        Item[] orderedGrimoires = {
+                ModItems.MERCHANT_GRIMOIRE,
+                ModItems.AQUA_GRIMOIRE,
+                ModItems.NETHER_GRIMOIRE,
+                ModItems.MALEVOLENT_GRIMOIRE,
+                ModItems.VAULTED_GRIMOIRE,
+                ModItems.PRIMORDIAL_GRIMOIRE
+        };
+        for (int i = 0; i < orderedGrimoires.length; i++) {
+            final Item requiredGrimoire = orderedGrimoires[i];
+            this.addDataSlot(this.arcaneFundamentals$bookshelfCount);
+            arcaneFundamentals$updateBookshelves();
             this.addSlot(new Slot(this.arcaneFundamentals$grimoireRack, i, -22, 6 + i * 18, Slot.Section.INPUT) {
                 @Override
                 public boolean mayPlace(ItemStack stack) {
-                    return stack.is(ModTags.Items.GRIMOIRES);
+                    return stack.is(requiredGrimoire);
                 }
 
                 @Override
@@ -90,7 +134,15 @@ public abstract class EnchantmentMenuMixin extends AbstractContainerMenu impleme
             });
         }
 
-        arcaneFundamentals$refreshEligibleEnchantments(inventory.player);
+        access.execute((level, pos) -> {
+            if (level.getBlockEntity(pos) instanceof GrimoireStorage storage) {
+                this.arcaneFundamentals$loadingGrimoires = true;
+                for (int i = 0; i < 6; i++) {
+                    this.arcaneFundamentals$grimoireRack.setItem(i, storage.arcaneFundamentals$getGrimoires().get(i));
+                }
+                this.arcaneFundamentals$loadingGrimoires = false;
+            }
+        });
     }
 
     @Inject(method = "slotsChanged", at = @At("TAIL"))
@@ -103,6 +155,7 @@ public abstract class EnchantmentMenuMixin extends AbstractContainerMenu impleme
             if (nearest != null) {
                 arcaneFundamentals$refreshEligibleEnchantments(nearest);
             }
+            arcaneFundamentals$updateBookshelves();
         });
     }
 
@@ -171,7 +224,7 @@ public abstract class EnchantmentMenuMixin extends AbstractContainerMenu impleme
 
         int baseXp = EnchantmentTreeHelper.getBaseStepFlatXp(chosen, targetLevel);
         int catalystXp = EnchantmentTreeHelper.getCatalystPassiveXp(catalyst);
-        int totalFlatXp = XpCostHelper.calculateTableEnchantCost(gear, baseXp, catalystXp);
+        int totalFlatXp = XpCostHelper.calculateTableEnchantCost(gear, baseXp, catalystXp, this.arcaneFundamentals$bookshelfCount.get());
 
         if (!player.hasInfiniteMaterials() && XpCostHelper.getTotalPlayerXp(player) < totalFlatXp) {
             cir.setReturnValue(false);
@@ -246,10 +299,6 @@ public abstract class EnchantmentMenuMixin extends AbstractContainerMenu impleme
             }
         }
     }
-    @Inject(method = "removed", at = @At("TAIL"))
-    private void arcaneFundamentals$returnGrimoiresOnClose(Player player, CallbackInfo ci) {
-        this.access.execute((level, pos) -> this.clearContainer(player, this.arcaneFundamentals$grimoireRack));
-    }
     @Override
     public Container arcaneFundamentals$getGrimoireRack() {
         return this.arcaneFundamentals$grimoireRack;
@@ -261,5 +310,9 @@ public abstract class EnchantmentMenuMixin extends AbstractContainerMenu impleme
                 .findFirst()
                 .ifPresent(s -> arcaneFundamentals$refreshEligibleEnchantments(((Inventory) s.container).player));
         return this.arcaneFundamentals$eligibleEnchantments;
+    }
+    @Override
+    public int arcaneFundamentals$getBookshelfCount() {
+        return this.arcaneFundamentals$bookshelfCount.get();
     }
 }

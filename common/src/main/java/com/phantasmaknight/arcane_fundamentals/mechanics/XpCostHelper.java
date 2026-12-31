@@ -45,6 +45,13 @@ public final class XpCostHelper {
         return baseXpForLevel + Math.round(player.experienceProgress * player.getXpNeededForNextLevel());
     }
 
+    public static int calculateTableEnchantCost(ItemStack gear, int baseFlatXp, int catalystPassiveXp, int bookshelves) {
+        float materialMult = getMaterialCostMultiplier(gear);
+        float shelfDiscount = 1.0f - (0.01f * Math.clamp(bookshelves, 0, 15));
+        return Math.round(baseFlatXp * materialMult * shelfDiscount) + catalystPassiveXp;
+    }
+
+
     public static void deductFlatXp(Player player, int flatXpCost) {
         if (!player.getAbilities().instabuild && flatXpCost > 0) {
             player.giveExperiencePoints(-flatXpCost);

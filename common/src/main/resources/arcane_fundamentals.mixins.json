@@ -7,6 +7,7 @@
     "AnvilMenuMixin",
     "EnchantmentMenuMixin",
     "EnchantmentScreenMixin",
+    "EnchantingTableBlockEntityMixin",
     "LootTableMixin",
     "StructureStartMixin",
     "TrialSpawnerMixin",
@@ -14,8 +15,11 @@
   ],
 
   "client": [
-    "AnvilScreenMixin"
+    "AbstractContainerScreenAccessor",
+    "AnvilScreenMixin",
+    "EnchantmentScreenMixin"
   ],
+
   "server": [],
   "injectors": {
     "defaultRequire": 1
