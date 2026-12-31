@@ -15,11 +15,11 @@ public final class XpCostHelper {
             return 1.0f;
         }
         int value = enchantable.value();
-        if (value >= 22) return 0.25f;  // Gold (22)
-        if (value >= 16) return 0.70f;  // Rose Gold (18)
-        if (value == 15) return 0.90f;  // Netherite (15)
-        if (value >= 11) return 1.00f;  // Iron (14)
-        return 1.10f;                    // Diamond (10) & low-affinity materials
+        if (value >= 22) return 0.25f; // Gold (22 tools, 25 armor)
+        if (value >= 16) return 0.70f; // Rose Gold (18)
+        if (value == 15 && stack.has(DataComponents.DAMAGE_RESISTANT)) return 0.90f; // Netherite (15)
+        if (value >= 12 && value <= 14 || value == 9) return 1.00f; // Iron (14/9), Copper (13), Chainmail (12)
+        return 1.10f; // Diamond (10), Stone (5), Wood/Leather (15)
     }
     //Converts Anvil enchantment operations into flat XP modified by Material Affinity.
     public static int calculateFlatBookApplyCost(ItemStack targetGear, int rawVanillaLevelCost) {

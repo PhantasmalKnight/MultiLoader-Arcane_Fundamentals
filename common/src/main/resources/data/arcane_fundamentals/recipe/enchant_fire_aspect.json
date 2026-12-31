@@ -1,0 +1,10 @@
+{
+  "type": "arcane_fundamentals:crafting_enchant_gear",
+  "enchantment": "minecraft:fire_aspect",
+  "key": { "B": "minecraft:blaze_powder" },
+  "pattern": [
+    " B ",
+    "B B",
+    " B "
+  ]
+}

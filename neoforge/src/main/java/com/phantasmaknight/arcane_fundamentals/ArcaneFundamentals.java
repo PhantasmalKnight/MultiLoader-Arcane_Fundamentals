@@ -1,6 +1,7 @@
 package com.phantasmaknight.arcane_fundamentals;
 
 import com.phantasmaknight.arcane_fundamentals.registry.ModItems;
+import com.phantasmaknight.arcane_fundamentals.registry.ModRecipes;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.neoforged.bus.api.IEventBus;
@@ -15,14 +16,16 @@ public class ArcaneFundamentals {
         Constants.LOG.info("Initializing Arcane Fundamentals (NeoForge)");
         CommonClass.init();
 
-        eventBus.addListener((RegisterEvent event) -> {
-            event.register(Registries.ITEM, helper -> ModItems.registerAll(helper::register));
-        });
-
         eventBus.addListener((BuildCreativeModeTabContentsEvent event) -> {
             if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
                 ModItems.addToCreativeTab(event::accept);
             }
         });
+
+        eventBus.addListener((RegisterEvent event) -> {
+            event.register(Registries.ITEM, helper -> ModItems.registerAll(helper::register));
+            event.register(Registries.RECIPE_SERIALIZER, helper -> ModRecipes.registerSerializers(helper::register));
+        });
+
     }
 }

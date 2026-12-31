@@ -1,0 +1,13 @@
+{
+  "type": "arcane_fundamentals:crafting_enchant_gear",
+  "enchantment": "minecraft:power",
+  "key": {
+    "T": "minecraft:string",
+    "W": "minecraft:stick"
+  },
+  "pattern": [
+    " WT",
+    "W T",
+    " WT"
+  ]
+}

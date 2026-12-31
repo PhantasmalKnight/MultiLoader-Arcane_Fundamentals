@@ -1,0 +1,10 @@
+{
+  "type": "arcane_fundamentals:crafting_enchant_gear",
+  "enchantment": "minecraft:efficiency",
+  "key": { "F": "minecraft:flint" },
+  "pattern": [
+    "FFF",
+    "F F",
+    "FFF"
+  ]
+}

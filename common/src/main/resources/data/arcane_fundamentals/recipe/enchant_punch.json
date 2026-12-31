@@ -1,0 +1,10 @@
+{
+  "type": "arcane_fundamentals:crafting_enchant_gear",
+  "enchantment": "minecraft:punch",
+  "key": { "S": "minecraft:slime_ball" },
+  "pattern": [
+    " S ",
+    "S S",
+    " S "
+  ]
+}

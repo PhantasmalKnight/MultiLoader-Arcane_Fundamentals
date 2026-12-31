@@ -1,0 +1,20 @@
+{
+  "spawn_range": 10,
+  "total_mobs": 2.0,
+  "simultaneous_mobs": 2.0,
+  "total_mobs_added_per_player": 1.0,
+  "simultaneous_mobs_added_per_player": 1.0,
+  "ticks_between_spawn": 40,
+  "spawn_potentials": [
+    {
+      "weight": 1,
+      "data": { "entity": { "id": "minecraft:elder_guardian" } }
+    }
+  ],
+  "loot_tables_to_eject": [
+    {
+      "weight": 1,
+      "data": "arcane_fundamentals:cores/aqua_core"
+    }
+  ]
+}

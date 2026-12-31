@@ -4,8 +4,15 @@
   "package": "com.phantasmaknight.arcane_fundamentals.mixin",
   "compatibilityLevel": "JAVA_25",
   "mixins": [
-    "AnvilMenuMixin"
+    "AnvilMenuMixin",
+    "EnchantmentMenuMixin",
+    "EnchantmentScreenMixin",
+    "LootTableMixin",
+    "StructureStartMixin",
+    "TrialSpawnerMixin",
+    "VaultBlockEntityAccessor"
   ],
+
   "client": [
     "AnvilScreenMixin"
   ],

@@ -20,17 +20,19 @@ public final class ModTags {
         public static final TagKey<Enchantment> VAULTED = tag("family/vaulted");
         public static final TagKey<Enchantment> PRIMORDIAL = tag("family/primordial");
 
+
         private static TagKey<Enchantment> tag(String name) {
             return TagKey.create(Registries.ENCHANTMENT, Identifier.fromNamespaceAndPath(Constants.MOD_ID, name));
         }
     }
 
     public static final class Items {
+        public static final TagKey<Item> AUTO_ENCHANTED_GOLDEN_LOOT = tag("auto_enchanted_golden_loot");
         public static final TagKey<Item> CATALYST_TIER_1 = tag("catalysts/tier_1");
         public static final TagKey<Item> CATALYST_TIER_2 = tag("catalysts/tier_2");
         public static final TagKey<Item> CATALYST_TIER_3 = tag("catalysts/tier_3");
-        public static final TagKey<Item> CATALYST_TIER_4 = tag("catalysts/tier_4");
         public static final TagKey<Item> GRIMOIRES = tag("grimoires");
+
 
 
         private static TagKey<Item> tag(String name) {

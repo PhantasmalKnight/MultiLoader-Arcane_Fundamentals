@@ -1,0 +1,10 @@
+{
+  "type": "arcane_fundamentals:crafting_enchant_gear",
+  "enchantment": "minecraft:bane_of_arthropods",
+  "key": { "S": "minecraft:spider_eye" },
+  "pattern": [
+    "SSS",
+    "S S",
+    "SSS"
+  ]
+}

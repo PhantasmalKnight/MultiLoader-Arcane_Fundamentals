@@ -1,0 +1,10 @@
+{
+  "type": "arcane_fundamentals:crafting_enchant_gear",
+  "enchantment": "minecraft:smite",
+  "key": { "R": "minecraft:rotten_flesh" },
+  "pattern": [
+    "RRR",
+    "R R",
+    "RRR"
+  ]
+}
