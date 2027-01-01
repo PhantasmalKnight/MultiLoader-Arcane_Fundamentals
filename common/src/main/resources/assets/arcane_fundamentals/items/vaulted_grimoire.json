@@ -1,9 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "arcane_fundamentals:item/tinted_grimoire",
-    "tints": [
-      { "type": "minecraft:constant", "value": -1671646 }
-    ]
+    "model": "arcane_fundamentals:item/vaulted_grimoire"
   }
 }
