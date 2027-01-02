@@ -11,5 +11,9 @@
   "item.arcane_fundamentals.corruption_core": "Corruption Core",
   "item.arcane_fundamentals.trial_core": "Trial Core",
   "item.arcane_fundamentals.end_core": "End Core",
-  "item.arcane_fundamentals.sculk_core": "Sculk Core"
+  "item.arcane_fundamentals.sculk_core": "Sculk Core",
+  "tooltip.arcane_fundamentals.catalyst_tier": "Arcane Catalyst (Tier %s)",
+  "tooltip.arcane_fundamentals.catalyst_xp": "Passive Cost: +%s XP",
+  "tooltip.arcane_fundamentals.affinity": "Arcane Affinity: %s XP Cost",
+  "tooltip.arcane_fundamentals.grimoire_header": "Unlocks Enchantments:"
 }

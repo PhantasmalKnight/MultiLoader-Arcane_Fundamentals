@@ -1,11 +1,11 @@
 {
   "replace": false,
   "values": [
-    "minecraft:prismarine_crystal",
-    "minecraft:echo_shard",
-    "minecraft:crying_obsidian",
     "minecraft:popped_chorus_fruit",
+    "minecraft:crying_obsidian",
+    "minecraft:prismarine_crystals",
     "minecraft:dragon_breath",
+    "minecraft:echo_shard",
     "minecraft:nether_star"
   ]
 }

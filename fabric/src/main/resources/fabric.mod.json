@@ -16,7 +16,7 @@
     "environment": "*",
     "entrypoints": {
         "main": [
-          "com.phantasmaknight.arcane_fundamentals.ArcaneFundamentals"
+          "com.phantasmalknight.arcane_fundamentals.ArcaneFundamentals"
         ]
     },
     "mixins": [
