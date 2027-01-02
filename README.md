@@ -35,10 +35,4 @@ Part of the **Fundamentals Suite** alongside *Alloyed Gold Fundamentals* and *Tr
 
 ---
 
-## License
-
-This project is licensed under the [MIT License](LICENSE).
-
----
-
 *Built using [Jared's MultiLoader-Template](https://github.com/jaredlll08/MultiLoader-Template).*
