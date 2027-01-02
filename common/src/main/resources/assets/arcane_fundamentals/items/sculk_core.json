@@ -1,9 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "arcane_fundamentals:item/tinted_core",
-    "tints": [
-      { "type": "minecraft:constant", "value": -16742021 }
-    ]
+    "model": "arcane_fundamentals:item/sculk_core"
   }
 }
