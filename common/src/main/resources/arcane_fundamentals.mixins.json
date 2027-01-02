@@ -11,7 +11,8 @@
     "LootTableMixin",
     "StructureStartMixin",
     "TrialSpawnerMixin",
-    "VaultBlockEntityAccessor"
+    "VaultBlockEntityAccessor",
+    "VillagerTradeMixin"
   ],
 
   "client": [

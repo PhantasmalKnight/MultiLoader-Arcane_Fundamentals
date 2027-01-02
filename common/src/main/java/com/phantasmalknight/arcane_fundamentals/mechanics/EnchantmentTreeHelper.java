@@ -1,5 +1,6 @@
 package com.phantasmalknight.arcane_fundamentals.mechanics;
 
+import com.phantasmalknight.arcane_fundamentals.platform.Services;
 import com.phantasmalknight.arcane_fundamentals.registry.ModItems;
 import com.phantasmalknight.arcane_fundamentals.registry.ModTags;
 import net.minecraft.core.Holder;
@@ -39,7 +40,10 @@ public final class EnchantmentTreeHelper {
         if (stack.is(Items.PRISMARINE_CRYSTALS)) return 45;
         if (stack.is(Items.DRAGON_BREATH)) return 30;
         if (stack.is(Items.ECHO_SHARD)) return 25;
-        if (stack.is(Items.NETHER_STAR)) return 10;
+        if (stack.is(Items.NETHER_STAR)) {
+            return Services.PLATFORM.isModLoaded("treasure_fundamentals") ? 40 : 10;
+        }
+
 
         // Tag-driven fallback for third-party modded catalysts
         int tier = getCatalystTier(stack);
