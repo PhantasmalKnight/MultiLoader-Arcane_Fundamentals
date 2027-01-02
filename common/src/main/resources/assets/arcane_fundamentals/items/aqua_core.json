@@ -1,9 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "arcane_fundamentals:item/tinted_core",
-    "tints": [
-      { "type": "minecraft:constant", "value": -16728876 }
-    ]
+    "model": "arcane_fundamentals:item/aqua_core"
   }
 }
